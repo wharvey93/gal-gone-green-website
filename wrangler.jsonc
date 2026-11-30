@@ -12,7 +12,7 @@
   // Non-sensitive notification config — recipients + from-address for the
   // quote-submission alert. Jobber/Resend API keys stay as Worker secrets.
   "vars": {
-    "NOTIFY_EMAILS": "will@harvey-capital.com,hello@galgonegreen.com",
+    "NOTIFY_EMAILS": "will@harvey-capital.com,hello@galgonegreen.com,info@galgonegreen.com",
     "NOTIFY_FROM_EMAIL": "Gal Gone Green <noreply@galgonegreen.com>",
     // Quote-form fast path to the desk (Ops HQ, GGG booking agent 12 Nov 2026). Not secret. The shared
     // secret GGG_QUOTE_FORWARD_SECRET is a Worker secret; with it unset the forward does nothing.
