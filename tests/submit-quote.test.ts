@@ -89,3 +89,28 @@ describe('Jobber note — address line', () => {
     expect(note).not.toContain('22980, 22980');
   });
 });
+
+describe('Jobber note — crew copy carries no prices (CEO 3 Dec 2026)', () => {
+  const priced = {
+    name: 'Test Person', phone: '5405550100', email: 't@example.com',
+    serviceType: 'residential-recurring', frequency: 'biweekly',
+    bedrooms: '3', bathrooms: '2', zip: '22827', city: 'Elkton', propertyAddress: '1 Test Rd, Elkton, VA',
+    calculatedPrice: 165, basePrice: 140, firstCleanPrice: 248, baseFirstCleanPrice: 210,
+    travelSurchargeApplied: true, travelSurcharge: 25, promoCode: 'FRIDGE10',
+    isOutlier: false,
+  } as any;
+
+  test('note for Jobber has no dollar amounts, surcharge or promo', () => {
+    const note = formatDescription(priced, { prices: false });
+    expect(note).not.toContain('$');
+    expect(note).not.toMatch(/Calculated Price|Travel surcharge|First clean|Promo code|% off/i);
+    expect(note).toContain('Recurring residential');
+    expect(note).toContain('3 BR');
+  });
+
+  test('email copy (default) still carries the price', () => {
+    const email = formatDescription(priced);
+    expect(email).toContain('Calculated Price: $165');
+    expect(email).toContain('Travel surcharge');
+  });
+});

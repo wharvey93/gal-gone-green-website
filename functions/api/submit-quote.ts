@@ -331,8 +331,10 @@ async function createClientNote(
       }
     }
   `;
+  // Crew copy: cleaners open this pinned note on every visit, so it never carries a price, the travel
+  // surcharge or a discount (CEO 3 Dec 2026). The full priced copy goes only to the quote alert email.
   const input = {
-    message: formatDescription(s),
+    message: formatDescription(s, { prices: false }),
     pinned: true,
   };
   type Res = {
@@ -371,13 +373,15 @@ function friendlyService(st: string): string {
 
 // Exported for tests — the travel-surcharge itemisation is the part that must
 // not silently regress back into a rolled-up base price.
-export function formatDescription(s: QuoteSubmission): string {
+// prices: false = the Jobber client note (cleaners can read it): no price, surcharge or promo lines.
+export function formatDescription(s: QuoteSubmission, opts: { prices?: boolean } = {}): string {
+  const prices = opts.prices ?? true;
   const lines: string[] = [];
   lines.push('INSTANT QUOTE from galgonegreen.com');
   lines.push('');
   if (s.isOutlier) {
     lines.push(`🔍 ASSESSMENT REQUIRED — ${s.outlierReason ?? 'flagged input'}`);
-  } else if (s.calculatedPrice !== null) {
+  } else if (prices && s.calculatedPrice !== null) {
     const per = s.serviceType === 'residential-recurring'
       ? ` / ${s.frequency ?? 'clean'}`
       : s.serviceType === 'str-turnover' ? ' / turnover' : '';
@@ -406,7 +410,7 @@ export function formatDescription(s: QuoteSubmission): string {
   // Promo code — surfaced prominently so Wilkins applies the discount on the
   // official Jobber quote. Raw entry is always shown; recognized codes also
   // show the offer + which printed piece drove the lead.
-  if (s.promoCode?.trim()) {
+  if (prices && s.promoCode?.trim()) {
     const p = validatePromoCode(s.promoCode);
     if (p.valid) {
       lines.push('');
