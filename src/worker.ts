@@ -1,6 +1,7 @@
 // Cloudflare Worker entry point.
-// Handles /api/* routes. Everything else falls through to the static assets
-// bundle built by Astro (bound as ASSETS via wrangler.jsonc).
+// Handles /api/* routes, 301s extensionless page URLs onto their trailing
+// slash, and falls through to the static assets bundle built by Astro
+// (bound as ASSETS via wrangler.jsonc).
 
 import { handleSubmitQuote, type Env as SubmitEnv } from '../functions/api/submit-quote';
 import {
@@ -8,6 +9,7 @@ import {
   sendHealthAlert,
   type HealthEnv,
 } from '../functions/health-check';
+import { trailingSlashRedirectUrl } from './lib/trailing-slash';
 
 interface WorkerEnv extends SubmitEnv, HealthEnv {
   ASSETS: Fetcher;
@@ -22,6 +24,14 @@ export default {
         return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
       }
       return handleSubmitQuote(request, env, ctx);
+    }
+
+    // Pages are published at the trailing-slash URL. Do this before ASSETS:
+    // Cloudflare's default HTML handling would otherwise answer /about with a
+    // 307 to /about/. Requires assets.run_worker_first (see wrangler.jsonc).
+    const permanent = trailingSlashRedirectUrl(url, request.method);
+    if (permanent) {
+      return Response.redirect(permanent, 301);
     }
 
     if (url.pathname === '/api/health') {

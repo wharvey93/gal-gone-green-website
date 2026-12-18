@@ -8,9 +8,9 @@ const broader = locations.filter(l => l.driveMinutes > 35);
 ---
 
 <BaseLayout
-  title="Service Areas | Eco-Friendly Cleaning Across the Shenandoah Valley"
-  description="Gal Gone Green serves 30+ communities across the Shenandoah Valley, from Harrisonburg and Broadway to Staunton, Lexington, and Front Royal. Find eco-friendly cleaning near you."
-  canonicalPath="/areas"
+  title="Cleaning Services in the Shenandoah Valley | Gal Gone Green"
+  description="Cleaning services in the Shenandoah Valley for homes and light commercial spaces. We serve Harrisonburg, Bridgewater, Staunton, and 30+ nearby towns."
+  canonicalPath="/areas/"
 >
   <!-- Hero -->
   <section class="py-16 md:py-20 bg-green-800 relative grain">
@@ -35,7 +35,7 @@ const broader = locations.filter(l => l.driveMinutes > 35);
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {primary.map((loc, i) => (
-          <a href={`/areas/${loc.slug}`} class="group bg-white rounded-xl p-6 shadow-sm card-hover reveal" style={`transition-delay: ${i * 50}ms`}>
+          <a href={`/areas/${loc.slug}/`} class="group bg-white rounded-xl p-6 shadow-sm card-hover reveal" style={`transition-delay: ${i * 50}ms`}>
             <h3 class="text-lg group-hover:text-green-600 transition-colors mb-1">{loc.name}</h3>
             <p class="text-charcoal-muted text-sm">{loc.county}</p>
             {loc.driveMinutes === 0
@@ -58,7 +58,7 @@ const broader = locations.filter(l => l.driveMinutes > 35);
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {secondary.map((loc, i) => (
-          <a href={`/areas/${loc.slug}`} class="group bg-green-50 rounded-xl p-6 card-hover reveal" style={`transition-delay: ${i * 50}ms`}>
+          <a href={`/areas/${loc.slug}/`} class="group bg-green-50 rounded-xl p-6 card-hover reveal" style={`transition-delay: ${i * 50}ms`}>
             <h3 class="text-lg group-hover:text-green-600 transition-colors mb-1">{loc.name}</h3>
             <p class="text-charcoal-muted text-sm">{loc.county}</p>
             <p class="text-charcoal-muted text-xs mt-2">~{loc.driveMinutes} min from Broadway</p>
@@ -78,7 +78,7 @@ const broader = locations.filter(l => l.driveMinutes > 35);
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {broader.map((loc, i) => (
-          <a href={`/areas/${loc.slug}`} class="group bg-white rounded-xl p-6 shadow-sm card-hover reveal" style={`transition-delay: ${i * 50}ms`}>
+          <a href={`/areas/${loc.slug}/`} class="group bg-white rounded-xl p-6 shadow-sm card-hover reveal" style={`transition-delay: ${i * 50}ms`}>
             <h3 class="text-lg group-hover:text-green-600 transition-colors mb-1">{loc.name}</h3>
             <p class="text-charcoal-muted text-sm">{loc.county}</p>
             <p class="text-charcoal-muted text-xs mt-2">~{loc.driveMinutes} min from Broadway</p>
@@ -93,7 +93,7 @@ const broader = locations.filter(l => l.driveMinutes > 35);
     <div class="container text-center reveal">
       <h2 class="text-white mb-4">Don't See Your Town?</h2>
       <p class="text-green-100/80 text-lg mb-8 max-w-xl mx-auto">If you're in the Shenandoah Valley and don't see your community listed, reach out — we may still be able to serve you.</p>
-      <a href="/quote" class="btn-primary text-lg">
+      <a href="/quote/" class="btn-primary text-lg">
         Contact Us
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
       </a>

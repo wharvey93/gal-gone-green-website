@@ -6,6 +6,9 @@ import preact from '@astrojs/preact';
 
 export default defineConfig({
   site: 'https://galgonegreen.com',
+  // Each page is /path/index.html. Keep generated URLs (including the sitemap)
+  // on the trailing-slash form the canonical tags and 301s use.
+  trailingSlash: 'always',
   output: 'static',
   image: {
     service: { entrypoint: 'astro/assets/services/noop' },
