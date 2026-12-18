@@ -17,7 +17,7 @@ const schema = {
   "name": "Gal Gone Green Cleaning",
   "legalName": "GGG Cleaning LLC",
   "image": "https://galgonegreen.com/images/og-default.jpg",
-  "url": "https://galgonegreen.com",
+  "url": "https://galgonegreen.com/",
   "telephone": "+15712097745",
   "email": "hello@galgonegreen.com",
   "address": {
@@ -70,21 +70,21 @@ const services = [
     title: 'Residential Cleaning',
     description: 'Come home to the calm of a spotless space. From recurring upkeep to deep seasonal refreshes, we take care of everything.',
     image: deepCleanImg,
-    href: '/residential',
+    href: '/residential/',
     alt: 'Professional residential deep cleaning in Harrisonburg VA',
   },
   {
     title: 'Commercial Cleaning',
     description: 'A clean workspace says everything about your business. We handle offices, common areas, and high-touch surfaces.',
     image: commercialImg,
-    href: '/commercial',
+    href: '/commercial/',
     alt: 'Office and commercial cleaning services in Shenandoah Valley',
   },
   {
     title: 'Short-Term Rental',
     description: 'Guest-ready turnovers that earn 5-star reviews. We treat your rental like we would be the ones staying there.',
     image: airbnbImg,
-    href: '/commercial#airbnb',
+    href: '/commercial/#airbnb',
     alt: 'Airbnb and vacation rental turnover cleaning in Virginia',
   },
 ];
@@ -115,9 +115,9 @@ const areas = [
 ---
 
 <BaseLayout
-  title="Eco-Friendly House Cleaning in Harrisonburg, VA | Gal Gone Green"
+  title="House Cleaning Services in Harrisonburg, VA | Gal Gone Green"
   description="Professional eco-friendly cleaning for homes and businesses across Harrisonburg and the Shenandoah Valley. Locally owned since 2011. Safer products, satisfaction guaranteed."
-  canonicalPath=""
+  canonicalPath="/"
   schema={schema}
 >
   <!-- ===== HERO ===== -->
@@ -142,14 +142,17 @@ const areas = [
       <div class="max-w-2xl">
         <p class="text-green-300 font-medium text-sm uppercase tracking-widest mb-4 hero-reveal">Eco-Friendly Cleaning</p>
         <h1 class="text-white text-4xl md:text-5xl lg:text-6xl font-[var(--font-heading)] leading-tight mb-4 hero-reveal text-balance">
-          Eco-Friendly Cleaning for Your Harrisonburg Home &amp; Business
+          House Cleaning Services in Harrisonburg, VA and the Shenandoah Valley
         </h1>
         <p class="text-green-200 text-xl md:text-2xl font-[var(--font-heading)] mb-6 hero-reveal">{tagline}</p>
-        <p class="text-green-100/90 text-lg md:text-xl leading-relaxed mb-10 max-w-xl hero-reveal">
+        <p class="text-green-100/90 text-lg md:text-xl leading-relaxed mb-6 max-w-xl hero-reveal">
           Since 2011, families and businesses across the Shenandoah Valley have trusted Gal Gone Green for cleaning that's as thoughtful as it is thorough. Locally owned, never a franchise.
         </p>
+        <p class="text-green-100/90 text-base md:text-lg leading-relaxed mb-10 max-w-xl hero-reveal">
+          We clean homes on a regular schedule and for one-time deep cleans. See our <a href="/residential/" class="text-white font-medium underline decoration-green-300/80 underline-offset-4 hover:decoration-white">residential cleaning</a>, including <a href="/areas/harrisonburg/" class="text-white font-medium underline decoration-green-300/80 underline-offset-4 hover:decoration-white">house cleaning in Harrisonburg</a>, or <a href="/quote/" class="text-white font-medium underline decoration-green-300/80 underline-offset-4 hover:decoration-white">request a quote</a>.
+        </p>
         <div class="flex flex-wrap gap-4 hero-reveal">
-          <a href="/quote" class="btn-primary text-lg">
+          <a href="/quote/" class="btn-primary text-lg">
             Book a Cleaning
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
           </a>
@@ -274,7 +277,7 @@ const areas = [
       </div>
 
       <div class="text-center mt-12 reveal">
-        <a href="/quote" class="btn-primary">
+        <a href="/quote/" class="btn-primary">
           Book a Cleaning
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
         </a>
@@ -407,11 +410,11 @@ const areas = [
 
       <div class="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto reveal">
         {areas.map(area => (
-          <a href={`/areas/${area.slug}`} class="px-5 py-2.5 rounded-full bg-green-700/60 hover:bg-green-600 text-green-100 text-sm font-medium transition-all hover:scale-105">
+          <a href={`/areas/${area.slug}/`} class="px-5 py-2.5 rounded-full bg-green-700/60 hover:bg-green-600 text-green-100 text-sm font-medium transition-all hover:scale-105">
             {area.name}
           </a>
         ))}
-        <a href="/areas" class="px-5 py-2.5 rounded-full border-2 border-green-500 hover:bg-green-600 text-green-200 hover:text-white text-sm font-medium transition-all">
+        <a href="/areas/" class="px-5 py-2.5 rounded-full border-2 border-green-500 hover:bg-green-600 text-green-200 hover:text-white text-sm font-medium transition-all">
           View All 30+ Areas &rarr;
         </a>
       </div>
@@ -427,7 +430,7 @@ const areas = [
           Whether it's your home or your business, you deserve a space that feels truly fresh. Let's talk about what we can do for you.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
-          <a href="/quote" class="btn-primary text-lg">
+          <a href="/quote/" class="btn-primary text-lg">
             Book a Cleaning
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
           </a>

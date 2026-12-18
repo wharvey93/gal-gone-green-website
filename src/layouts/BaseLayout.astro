@@ -12,8 +12,18 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, canonicalPath = '', ogImage = '/images/og-default.jpg', schema, noindex = false } = Astro.props;
-const canonicalUrl = `https://galgonegreen.com${canonicalPath}`;
+const { title, description, canonicalPath = '/', ogImage = '/images/og-default.jpg', schema, noindex = false } = Astro.props;
+
+/** Home is https://galgonegreen.com/. Every other page keeps a trailing slash. */
+function canonicalPathname(path: string): string {
+  const trimmed = path.trim();
+  if (trimmed === '' || trimmed === '/') return '/';
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  const pathname = withLeading.split(/[?#]/)[0];
+  return pathname.endsWith('/') ? pathname : `${pathname}/`;
+}
+
+const canonicalUrl = `https://galgonegreen.com${canonicalPathname(canonicalPath)}`;
 ---
 
 <!DOCTYPE html>

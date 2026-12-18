@@ -24,7 +24,7 @@ const schema = {
 <BaseLayout
   title="Commercial Cleaning Services in Harrisonburg, VA | Gal Gone Green"
   description="Professional eco-friendly commercial cleaning in Harrisonburg and the Shenandoah Valley. Office cleaning, Airbnb turnovers, move-in/move-out service. Locally owned since 2011."
-  canonicalPath="/commercial"
+  canonicalPath="/commercial/"
   schema={schema}
 >
   <!-- Hero -->
@@ -78,7 +78,7 @@ const schema = {
               </div>
             ))}
           </div>
-          <a href="/quote" class="btn-primary">Get a Commercial Quote</a>
+          <a href="/quote/" class="btn-primary">Get a Commercial Quote</a>
         </div>
         <div class="reveal">
           <Image
@@ -132,7 +132,7 @@ const schema = {
               </div>
             ))}
           </div>
-          <a href="/quote" class="btn-primary">Get a Quote</a>
+          <a href="/quote/" class="btn-primary">Get a Quote</a>
         </div>
       </div>
     </div>
@@ -153,7 +153,7 @@ const schema = {
               <span class="px-3 py-1.5 bg-green-100 text-green-700 text-xs font-medium rounded-full">Ideal for: {tag}</span>
             ))}
           </div>
-          <a href="/quote" class="btn-primary">Get a Quote</a>
+          <a href="/quote/" class="btn-primary">Get a Quote</a>
         </div>
         <div class="reveal">
           <Image
@@ -192,7 +192,7 @@ const schema = {
             </div>
           ))}
         </div>
-        <a href="/quote" class="btn-primary">
+        <a href="/quote/" class="btn-primary">
           Get a Commercial Quote
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
         </a>
@@ -218,11 +218,11 @@ const schema = {
           { name: 'Luray', slug: 'luray' },
           { name: 'New Market', slug: 'new-market' },
         ].map(area => (
-          <a href={`/areas/${area.slug}`} class="px-5 py-2.5 bg-green-50 hover:bg-green-100 text-green-700 text-sm font-medium rounded-full transition-colors">
+          <a href={`/areas/${area.slug}/`} class="px-5 py-2.5 bg-green-50 hover:bg-green-100 text-green-700 text-sm font-medium rounded-full transition-colors">
             {area.name}
           </a>
         ))}
-        <a href="/areas" class="px-5 py-2.5 border-2 border-green-500 text-green-700 hover:bg-green-50 text-sm font-medium rounded-full transition-colors">
+        <a href="/areas/" class="px-5 py-2.5 border-2 border-green-500 text-green-700 hover:bg-green-50 text-sm font-medium rounded-full transition-colors">
           View All Areas &rarr;
         </a>
       </div>
@@ -234,7 +234,7 @@ const schema = {
     <div class="container text-center reveal">
       <h2 class="text-white mb-4">Let's Keep Your Business Spotless</h2>
       <p class="text-green-100/80 text-lg mb-8 max-w-xl mx-auto">Get a free, no-obligation quote for your commercial cleaning needs. We'll work around your schedule.</p>
-      <a href="/quote" class="btn-primary text-lg">
+      <a href="/quote/" class="btn-primary text-lg">
         Get a Commercial Quote
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
       </a>
