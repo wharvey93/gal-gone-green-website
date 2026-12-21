@@ -130,6 +130,25 @@ const faqSchema = {
           <a href="/quote/" class="btn-secondary w-full justify-center">Get Started</a>
         </div>
       </div>
+
+      <div class="max-w-4xl mx-auto mt-12 reveal">
+        <h3 class="text-base font-semibold text-charcoal mb-3 font-[var(--font-body)]">What's Included:</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 mb-6">
+          {[
+            'Kitchen: counters, stovetop, sink, outside of appliances, floor',
+            'Bathrooms: fixtures, mirrors, tub, toilet, floors',
+            'Bedrooms and living areas: dusted, vacuumed, floors cleaned by surface type',
+            'Carpets and rugs: vacuumed at every clean',
+            'Entry areas and baseboards',
+          ].map(item => (
+            <div class="flex items-start gap-2 text-sm text-charcoal-light py-1">
+              <svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-charcoal-light leading-relaxed">Your first visit is a fuller clean that brings the home up to standard, and the regular visits keep it there.</p>
+      </div>
     </div>
   </section>
 
