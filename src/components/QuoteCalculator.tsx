@@ -14,6 +14,8 @@ import {
 } from '../lib/pricing';
 import { validatePromoCode } from '../lib/promo';
 import { captureAttribution, externalReferrer } from '../lib/attribution';
+import { PRIOR_CLEANING_OPTIONS, type PriorCleaningCompany } from '../lib/prior-cleaning';
+import { captureFbclid, newEventId, readMetaClickIds } from '../lib/meta-click';
 
 type UIState = {
   serviceType: ServiceType;
@@ -64,6 +66,8 @@ type UIState = {
   propertyCity: string;
   propertyState: string;
   preferredStartDate: string;
+  // Optional qualifier. Empty string = unanswered; never required, never priced.
+  priorCleaningCompany: '' | PriorCleaningCompany;
   // promo
   promoCode: string;
 };
@@ -108,6 +112,7 @@ const initial: UIState = {
   propertyCity: '',
   propertyState: '',
   preferredStartDate: '',
+  priorCleaningCompany: '',
   promoCode: '',
 };
 
@@ -532,6 +537,13 @@ export default function QuoteCalculator({
     // page's URL — replaces the old read-the-/quote-URL-only approach that lost
     // the gclid whenever a visitor browsed before quoting.
     const attr = typeof window !== 'undefined' ? captureAttribution(window) : {};
+    const eventId = newEventId();
+    if (typeof window !== 'undefined') {
+      try { captureFbclid(window); } catch { /* cookie blocked: CAPI can still hash email/phone */ }
+    }
+    const metaIds = typeof document !== 'undefined'
+      ? readMetaClickIds(document.cookie, typeof window !== 'undefined' ? window.location.search : '')
+      : {};
     const payload = {
       // calculated
       calculatedPrice: result.price,
@@ -584,6 +596,7 @@ export default function QuoteCalculator({
       // location
       zip: s.zip,
       preferredStartDate: s.preferredStartDate || undefined,
+      priorCleaningCompany: s.priorCleaningCompany || undefined,
       // contact
       name: s.name.trim(),
       phone: s.phone.trim(),
@@ -611,6 +624,13 @@ export default function QuoteCalculator({
       referrer: attr.referrer ?? (typeof document !== 'undefined' ? externalReferrer(document.referrer) : undefined),
       landingPage: attr.landingPage,
       attributionCapturedAt: attr.capturedAt,
+      // Meta click ids + shared Lead event id (browser pixel + server CAPI dedupe).
+      // Harmless when Meta env vars are unset: the Worker skips CAPI.
+      eventId,
+      fbclid: metaIds.fbclid,
+      fbp: metaIds.fbp,
+      fbc: metaIds.fbc,
+      eventSourceUrl: typeof window !== 'undefined' ? window.location.href : undefined,
       // bot check: empty when the widget is off or has not answered yet (the quote still goes through)
       turnstileToken: turnstile.token || undefined,
     };
@@ -635,6 +655,13 @@ export default function QuoteCalculator({
           value: 150.0,
           currency: 'USD'
         });
+      }
+      // Browser Meta Pixel Lead, same event_id the Worker sends to CAPI.
+      // No-ops when the pixel script was not loaded (env var unset).
+      if (typeof window !== 'undefined' && typeof (window as any).fbq === 'function') {
+        const custom: Record<string, string> = { content_name: s.serviceType };
+        if (s.serviceType === 'residential-recurring') custom.content_category = s.frequency;
+        (window as any).fbq('track', 'Lead', custom, { eventID: eventId });
       }
       if (typeof window !== 'undefined') {
         const params = new URLSearchParams();
@@ -1140,6 +1167,32 @@ export default function QuoteCalculator({
               onInput={(e) => update({ preferredStartDate: (e.currentTarget as HTMLInputElement).value })}
             />
             <p class="text-xs text-[#777] mt-1">We'll confirm the exact slot by phone.</p>
+          </div>
+          <div class="sm:col-span-2">
+            <label class={labelClass}>
+              Have you had a cleaning company before?
+              <span class="ml-2 text-xs font-normal text-[#777] uppercase tracking-wide">Optional</span>
+            </label>
+            <div class="grid grid-cols-1 gap-2">
+              {PRIOR_CLEANING_OPTIONS.map((option) => (
+                <label
+                  class={`flex items-center gap-2 p-3 rounded-md border cursor-pointer transition ${
+                    s.priorCleaningCompany === option
+                      ? 'border-[#4a8c4a] bg-[#f3faf3]'
+                      : 'border-[#e3ddd0] hover:border-[#b5cdb5]'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="priorCleaningCompany"
+                    checked={s.priorCleaningCompany === option}
+                    onChange={() => update({ priorCleaningCompany: option })}
+                    class="accent-[#4a8c4a]"
+                  />
+                  <span class="text-[15px]">{option}</span>
+                </label>
+              ))}
+            </div>
           </div>
         </div>
       </section>

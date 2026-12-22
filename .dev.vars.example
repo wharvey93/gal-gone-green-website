@@ -9,3 +9,13 @@ RESEND_API_KEY=
 # Optional overrides:
 # FALLBACK_EMAIL=hello@galgonegreen.com
 # FALLBACK_FROM_EMAIL=Gal Gone Green <onboarding@resend.dev>
+
+# Meta Pixel + Conversions API. Leave unset and the site builds and quotes
+# still submit; no Meta code runs.
+# Pixel id is needed at Astro BUILD time (PUBLIC_ or NEXT_PUBLIC_) and again
+# on the Worker for CAPI. Access token is a Worker secret only.
+# PUBLIC_META_PIXEL_ID=
+# NEXT_PUBLIC_META_PIXEL_ID=
+# META_PIXEL_ID=
+# META_CAPI_ACCESS_TOKEN=
+# META_TEST_EVENT_CODE=

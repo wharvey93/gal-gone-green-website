@@ -8,10 +8,13 @@
 import { isCompleteZip } from '../../src/lib/pricing';
 import { validatePromoCode } from '../../src/lib/promo';
 import { classifyLeadSource } from '../../src/lib/attribution';
+import { parsePriorCleaningCompany } from '../../src/lib/prior-cleaning';
+import { clipFbclid } from '../../src/lib/meta-click';
+import { sanitizeEventId, sendMetaLead, type MetaCapiEnv } from '../../src/lib/meta-capi';
 import { buildDeskPayload, forwardToDesk, type ForwardEnv } from './desk-forward';
 import { forwardAllowed, verifyTurnstile, type TurnstileEnv, type TurnstileResult } from './turnstile';
 
-interface Env extends ForwardEnv, TurnstileEnv {
+interface Env extends ForwardEnv, TurnstileEnv, MetaCapiEnv {
   JOBBER_CLIENT_ID: string;
   JOBBER_CLIENT_SECRET: string;
   JOBBER_REFRESH_TOKEN: string;
@@ -66,6 +69,8 @@ interface QuoteSubmission {
 
   zip?: string;
   preferredStartDate?: string;
+  /** Optional: "Have you had a cleaning company before?" Never priced. */
+  priorCleaningCompany?: string;
 
   name: string;
   phone: string;
@@ -97,6 +102,13 @@ interface QuoteSubmission {
   landingPage?: string;
   /** ISO time the attribution touch was captured (first landing). */
   attributionCapturedAt?: string;
+
+  /** Shared browser Pixel + CAPI Lead event id for Meta deduplication. */
+  eventId?: string;
+  fbclid?: string;
+  fbp?: string;
+  fbc?: string;
+  eventSourceUrl?: string;
 }
 
 // One short label for Jobber's built-in lead-source field. Computed server-side
@@ -131,6 +143,12 @@ export async function handleSubmitQuote(
 
   const errors = validate(submission);
   if (errors.length) return json({ ok: false, errors }, 400);
+
+  submission.priorCleaningCompany = parsePriorCleaningCompany(submission.priorCleaningCompany);
+  submission.eventId = sanitizeEventId(submission.eventId) ?? crypto.randomUUID();
+  submission.fbclid = clipFbclid(submission.fbclid);
+  submission.fbp = clipFbclid(submission.fbp);
+  submission.fbc = clipFbclid(submission.fbc);
 
   // Turnstile never blocks the quote itself: it only decides the desk fast path below (functions/api/turnstile.ts).
   // Started now so it runs alongside the Jobber calls and adds no wait of its own (3 s cap, never throws).
@@ -180,11 +198,34 @@ export async function handleSubmitQuote(
     }
   }
 
+  // Meta CAPI Lead: same event_id the browser pixel uses. Never blocks the quote.
+  // Skipped entirely when META_CAPI_ACCESS_TOKEN or the pixel id is unset.
+  try {
+    const capi = sendMetaLead(env, {
+      eventId: submission.eventId!,
+      eventSourceUrl: submission.eventSourceUrl || request.headers.get('Referer') || undefined,
+      email: submission.email,
+      phone: submission.phone,
+      serviceType: submission.serviceType,
+      frequency: submission.frequency,
+      fbclid: submission.fbclid,
+      fbp: submission.fbp,
+      fbc: submission.fbc,
+      clientIp: request.headers.get('CF-Connecting-IP') ?? undefined,
+      userAgent: request.headers.get('User-Agent') ?? undefined,
+    });
+    if (ctx) ctx.waitUntil(capi);
+    else await capi;
+  } catch (e) {
+    console.error('[meta-capi] could not start', e instanceof Error ? e.name : 'Error');
+  }
+
   return json({
     ok: true,
     jobberClientId,
     jobberNoteId,
     fallback: !!jobberError,
+    eventId: submission.eventId,
   });
 }
 
@@ -421,6 +462,8 @@ export function formatDescription(s: QuoteSubmission): string {
   lines.push('');
   lines.push(`🏠 Service: ${friendlyService(s.serviceType)}`);
   if (s.frequency) lines.push(`📅 Frequency: ${s.frequency}`);
+  const priorCleaning = parsePriorCleaningCompany(s.priorCleaningCompany);
+  if (priorCleaning) lines.push(`🧹 Had a cleaning company before: ${priorCleaning}`);
 
   if (s.serviceType === 'residential-recurring' || s.serviceType === 'deep-clean') {
     const parts: string[] = [];
