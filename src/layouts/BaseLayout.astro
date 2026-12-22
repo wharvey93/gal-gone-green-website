@@ -24,6 +24,13 @@ function canonicalPathname(path: string): string {
 }
 
 const canonicalUrl = `https://galgonegreen.com${canonicalPathname(canonicalPath)}`;
+
+// Meta Pixel id is public by design. Unset = no pixel script, site still builds.
+const metaPixelId = (
+  import.meta.env.PUBLIC_META_PIXEL_ID ||
+  import.meta.env.NEXT_PUBLIC_META_PIXEL_ID ||
+  ''
+).trim();
 ---
 
 <!DOCTYPE html>
@@ -90,6 +97,25 @@ const canonicalUrl = `https://galgonegreen.com${canonicalPathname(canonicalPath)
     gtag('config', 'AW-16751447114');
   </script>
 
+  {/* Meta Pixel. Loaded only when PUBLIC_META_PIXEL_ID or NEXT_PUBLIC_META_PIXEL_ID
+      is set at build time. PageView on every page; Lead fires from /quote on success. */}
+  {metaPixelId && (
+    <>
+      <script is:inline define:vars={{ metaPixelId }}>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', metaPixelId);
+        fbq('track', 'PageView');
+      </script>
+    </>
+  )}
+
   <!-- JSON-LD Schema -->
   {schema && (
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -111,6 +137,13 @@ const canonicalUrl = `https://galgonegreen.com${canonicalPathname(canonicalPath)
   <script>
     import { captureAttribution } from '../lib/attribution';
     try { captureAttribution(window); } catch {}
+  </script>
+
+  <!-- Meta click id: persist fbclid from the landing URL in a first-party
+       cookie (90 days) so /quote can attach it even after the visitor browses. -->
+  <script>
+    import { captureFbclid } from '../lib/meta-click';
+    try { captureFbclid(window); } catch {}
   </script>
 
   <!-- Scroll reveal observer -->

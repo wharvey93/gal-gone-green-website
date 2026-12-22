@@ -24,5 +24,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // PUBLIC_ is Astro's default. NEXT_PUBLIC_ is accepted so the Meta pixel id
+    // can use the same name some hosts expect, without requiring a Next.js app.
+    envPrefix: ['PUBLIC_', 'NEXT_PUBLIC_'],
   },
 });

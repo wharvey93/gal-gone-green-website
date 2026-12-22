@@ -89,3 +89,30 @@ describe('Jobber note — address line', () => {
     expect(note).not.toContain('22980, 22980');
   });
 });
+
+describe('Jobber note — prior cleaning company qualifier', () => {
+  test('sits next to frequency when the customer answered', () => {
+    const note = formatDescription({
+      ...base,
+      priorCleaningCompany: 'Yes, regularly',
+    });
+    const freqAt = note.indexOf('📅 Frequency: biweekly');
+    const priorAt = note.indexOf('🧹 Had a cleaning company before: Yes, regularly');
+    expect(freqAt).toBeGreaterThan(-1);
+    expect(priorAt).toBeGreaterThan(freqAt);
+  });
+
+  test('omits the line when the optional question was left blank', () => {
+    const note = formatDescription(base);
+    expect(note).not.toContain('Had a cleaning company before');
+  });
+
+  test('ignores an unknown value so a bad payload cannot leak into the note', () => {
+    const note = formatDescription({
+      ...base,
+      priorCleaningCompany: 'sometimes',
+    });
+    expect(note).not.toContain('Had a cleaning company before');
+    expect(note).not.toContain('sometimes');
+  });
+});
